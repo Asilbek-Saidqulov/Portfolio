@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asilbek Saidqulov — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f4;--bg2:#f2ede4;--fg:#1a1612;--accent:#1a4d8f;--accent2:#c8922a;
+    --muted:#6b6258;--border:#ddd6ca;--card:#fff;--green:#2d7a4f;--red:#c53030;
+    --shadow:rgba(26,77,143,.10);
+  }
+  [data-theme="dark"]{
+    --bg:#111217;--bg2:#18191f;--fg:#eeeae2;--accent:#5b8fdd;--accent2:#e0a940;
+    --muted:#9a9390;--border:#2a2b33;--card:#1e1f27;--green:#4caf7d;
+    --shadow:rgba(0,0,0,.4);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+  body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 20% 20%,rgba(26,77,143,.05) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(200,146,42,.06) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+  /* ── NAV ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(250,248,244,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:background .3s,border-color .3s;gap:1rem}
+  [data-theme="dark"] nav{background:rgba(17,18,23,.93)}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--fg);text-decoration:none;white-space:nowrap}
+  .nav-logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:1.5rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s;padding-bottom:2px;border-bottom:2px solid transparent}
+  .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent)}
+  .nav-right{display:flex;align-items:center;gap:.5rem}
+  .nav-badge{background:var(--accent);color:#fff;font-size:11px;padding:.3rem .8rem;border-radius:999px;font-weight:600;white-space:nowrap}
+  .icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;position:relative}
+  .icon-btn:hover{border-color:var(--accent)}
+  .admin-dot{width:8px;height:8px;background:#e53e3e;border-radius:50%;position:absolute;top:0;right:0;display:none;border:2px solid var(--bg)}
+  .admin-active{border-color:var(--accent)!important}
+  .lang-switcher{display:flex;gap:.3rem}
+  .lang-btn{padding:.25rem .55rem;border-radius:5px;border:1.5px solid var(--border);background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);transition:all .2s}
+  .lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ── ADMIN BAR ── */
+  .admin-bar{position:fixed;bottom:0;left:0;right:0;z-index:400;background:#0f1117;color:#fff;display:none;align-items:center;justify-content:space-between;padding:.65rem 2rem;font-size:12px;font-weight:600;border-top:2px solid var(--accent);gap:1rem;flex-wrap:wrap}
+  .admin-bar.show{display:flex}
+  .admin-bar-left{display:flex;align-items:center;gap:.8rem}
+  .ab-badge{background:var(--accent);color:#fff;padding:.2rem .7rem;border-radius:999px;font-size:11px}
+  .ab-btn{padding:.35rem .9rem;border-radius:6px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+  .ab-btn:hover{background:rgba(255,255,255,.1)}
+  .ab-btn.danger{border-color:rgba(229,62,62,.4);color:#fc8181}
+  .ab-btn.danger:hover{background:rgba(229,62,62,.15)}
+
+  /* ── EDITABLE (admin mode) ── */
+  .admin-mode [data-edit]{outline:2px dashed rgba(26,77,143,.4);outline-offset:3px;border-radius:4px;cursor:text;transition:outline .2s}
+  .admin-mode [data-edit]:hover{outline-color:var(--accent)}
+  .admin-mode [data-edit]:focus{outline:2px solid var(--accent);background:rgba(26,77,143,.04);outline-offset:3px}
+
+  /* ── HERO ── */
+  #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem 3rem 4rem;gap:4rem;position:relative}
+  .hero-left{position:relative;z-index:1}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;background:rgba(26,77,143,.09);border:1px solid rgba(26,77,143,.22);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.4rem 1rem;border-radius:999px;margin-bottom:1.8rem}
+  .hero-eyebrow::before{content:'🎓';font-size:14px}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:.5rem}
+  .hero-name{color:var(--accent);display:block}
+  .hero-subtitle{font-size:1rem;color:var(--muted);margin:1.2rem 0 2rem;line-height:1.8;max-width:430px}
+  .hero-subtitle strong{color:var(--fg);font-weight:600}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem}
+  .htag{font-size:12px;font-weight:500;padding:.35rem .9rem;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--card)}
+  .htag.blue{background:rgba(26,77,143,.08);border-color:rgba(26,77,143,.25);color:var(--accent)}
+  .htag.gold{background:rgba(200,146,42,.08);border-color:rgba(200,146,42,.25);color:var(--accent2)}
+  .htag.green{background:rgba(45,122,79,.08);border-color:rgba(45,122,79,.25);color:var(--green)}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
+  .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--fg)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+  /* ── ID CARD ── */
+  .hero-right{display:flex;justify-content:center;align-items:center}
+  .id-card{width:300px;background:var(--card);border-radius:20px;box-shadow:0 20px 60px var(--shadow),0 4px 16px rgba(0,0,0,.06);overflow:hidden;border:1px solid var(--border);animation:floatCard 4s ease-in-out infinite;transition:background .3s,border-color .3s}
+  @keyframes floatCard{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+  .id-card-top{background:var(--accent);padding:1.5rem;text-align:center;color:#fff}
+  .id-card-top .flag{font-size:2rem;margin-bottom:.3rem}
+  .id-card-top h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+  .id-card-top p{font-size:11px;opacity:.8;margin-top:.2rem}
+  .id-avatar{width:84px;height:84px;background:rgba(255,255,255,.2);border-radius:50%;margin:1rem auto 0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;border:3px solid rgba(255,255,255,.5);overflow:hidden;cursor:pointer;position:relative}
+  .id-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+  .id-avatar-hint{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);color:#fff;font-size:9px;text-align:center;padding:2px 0;opacity:0;transition:opacity .2s;letter-spacing:.04em}
+  .id-avatar:hover .id-avatar-hint{opacity:1}
+  #avatarInput{display:none}
+  .id-card-body{padding:1.5rem}
+  .id-row{display:flex;justify-content:space-between;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:12px}
+  .id-row:last-child{border-bottom:none}
+  .id-label{color:var(--muted);font-weight:500;flex-shrink:0;margin-right:.5rem}
+  .id-value{color:var(--fg);font-weight:600;text-align:right}
+  .id-badge{margin-top:1rem;background:linear-gradient(135deg,var(--accent2),#e8a832);color:#fff;text-align:center;padding:.6rem;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ── SECTIONS ── */
+  section{padding:6rem 3rem;position:relative;z-index:1}
+  hr.section-divider{border:none;border-top:1px solid var(--border);margin:0 3rem}
+  .section-header{margin-bottom:3.5rem}
+  .section-eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+  .section-eyebrow::before{content:'';width:24px;height:2px;background:var(--accent)}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;letter-spacing:-.02em}
+
+  /* ── ABOUT ── */
+  #about{background:var(--bg2)}
+  .about-grid{display:grid;grid-template-columns:3fr 2fr;gap:5rem;align-items:start}
+  .about-text p{color:var(--muted);margin-bottom:1.2rem;line-height:1.9}
+  .about-text p strong{color:var(--fg)}
+  .about-highlights{margin-top:2rem;display:flex;flex-direction:column;gap:.8rem}
+  .highlight{display:flex;align-items:center;gap:.8rem;font-size:14px;font-weight:500}
+  .highlight-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .hi-blue{background:rgba(26,77,143,.1)}.hi-gold{background:rgba(200,146,42,.1)}.hi-green{background:rgba(45,122,79,.1)}
+  .about-sidebar{display:flex;flex-direction:column;gap:1.2rem}
+  .info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem 1.5rem;transition:box-shadow .2s,border-color .2s}
+  .info-card:hover{box-shadow:0 4px 20px var(--shadow);border-color:var(--accent)}
+  .info-card-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;font-weight:600}
+  .info-card-value{font-size:15px;font-weight:600}
+  .info-card-value small{font-size:12px;color:var(--muted);font-weight:400;display:block;margin-top:.2rem}
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements{background:var(--bg)}
+  .ach-tabs{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+  .ach-tab{padding:.5rem 1.2rem;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--muted);transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+  .ach-tab.active,.ach-tab:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+  .ach-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;transition:all .25s;position:relative;overflow:hidden;display:none}
+  .ach-card.show{display:block}
+  .ach-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+  .ach-card.cert::before{background:var(--accent)}
+  .ach-card.award::before{background:var(--accent2)}
+  .ach-card.volunteer::before{background:var(--green)}
+  .ach-card:hover{box-shadow:0 10px 36px var(--shadow);transform:translateY(-4px)}
+  .ach-type{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+  .cert .ach-type{color:var(--accent)}.award .ach-type{color:var(--accent2)}.volunteer .ach-type{color:var(--green)}
+  .ach-icon{font-size:2.2rem;margin-bottom:.8rem}
+  .ach-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+  .ach-org{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:.4rem}
+  .ach-date{font-size:11px;color:var(--muted)}
+  .ach-upload{margin-top:1rem;border-top:1px dashed var(--border);padding-top:1rem;font-size:12px;color:var(--muted);display:none;align-items:center;gap:.5rem;cursor:pointer}
+  .admin-mode .ach-upload{display:flex}
+  .ach-upload label{cursor:pointer;color:var(--accent);font-weight:600}
+  .ach-uploaded{color:var(--green);font-size:12px;display:none;align-items:center;gap:.4rem;margin-top:.5rem;font-weight:600}
+  .ach-add{background:transparent;border:2px dashed var(--border);border-radius:14px;padding:1.8rem;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;cursor:pointer;transition:all .2s;text-align:center;color:var(--muted);font-size:13px;min-height:160px}
+  .admin-mode .ach-add{display:flex}
+  .ach-add:hover{border-color:var(--accent);color:var(--accent);background:rgba(26,77,143,.03)}
+  .ach-del{position:absolute;top:.8rem;right:.8rem;width:26px;height:26px;border-radius:50%;background:#fee2e2;border:1px solid #fca5a5;color:var(--red);font-size:13px;display:none;align-items:center;justify-content:center;cursor:pointer;font-weight:700;transition:all .2s;line-height:1}
+  .admin-mode .ach-del{display:flex}
+  .ach-del:hover{background:var(--red);color:#fff}
+
+  /* ── INTERESTS ── */
+  #interests{background:var(--bg2)}
+  .interests-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .interest-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;text-align:center;transition:all .2s}
+  .interest-card:hover{box-shadow:0 8px 30px var(--shadow);transform:translateY(-4px);border-color:var(--accent)}
+  .interest-icon{font-size:2.8rem;margin-bottom:1rem}
+  .interest-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+  .interest-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ── TIPS ── */
+  #tips{background:var(--bg)}
+  .tips-layout{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start}
+  .tips-sidebar{background:var(--accent);color:#fff;border-radius:16px;padding:2.5rem;position:sticky;top:6rem}
+  .tips-sidebar h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1rem}
+  .tips-sidebar p{font-size:13px;opacity:.85;line-height:1.8;margin-bottom:1.5rem}
+  .tip-quote{font-size:2.5rem;line-height:1;margin-bottom:.5rem}
+  .tips-list{display:flex;flex-direction:column;gap:1.5rem}
+  .tip-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem 1.8rem 1.8rem 2.6rem;position:relative;transition:box-shadow .2s}
+  .tip-item::before{content:attr(data-num);position:absolute;left:-1px;top:-1px;background:var(--accent);color:#fff;width:30px;height:30px;border-radius:12px 0 8px 0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .tip-item:hover{box-shadow:0 6px 24px var(--shadow)}
+  .tip-title{font-weight:700;font-size:1rem;margin-bottom:.5rem}
+  .tip-text{color:var(--muted);font-size:13px;line-height:1.8}
+
+  /* ── CONTACT ── */
+  #contact{background:var(--bg2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+  .contact-desc{color:var(--muted);line-height:1.9;margin-bottom:2rem}
+  .contact-info{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+  .c-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:14px;font-weight:600;transition:all .2s;text-decoration:none;color:var(--fg);position:relative;overflow:hidden}
+  .c-item::after{content:'↗';position:absolute;right:1.2rem;font-size:1rem;opacity:0;transition:all .2s;color:var(--accent)}
+  .c-item:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:0 4px 16px var(--shadow)}
+  .c-item:hover::after{opacity:1;right:.9rem}
+  .c-item:hover .c-label{color:var(--accent)}
+  .c-icon-wrap{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+  .c-icon-wrap.ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .c-icon-wrap.tg{background:#229ed9}
+  .c-icon-wrap.li{background:#0077b5}
+  .c-icon-wrap.gh{background:#24292e}
+  .c-icon-wrap.em{background:var(--accent)}
+  [data-theme="dark"] .c-icon-wrap.gh{background:#444d56}
+  .c-text{display:flex;flex-direction:column;gap:.1rem}
+  .c-label{font-size:13px;font-weight:700;transition:color .2s}
+  .c-sublabel{font-size:11px;color:var(--muted);font-weight:400}
+  .contact-form{display:flex;flex-direction:column;gap:1rem}
+  .form-group{display:flex;flex-direction:column;gap:.4rem}
+  .form-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .form-input,.form-textarea{background:var(--card);border:1.5px solid var(--border);border-radius:8px;padding:.8rem 1rem;color:var(--fg);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;transition:border-color .2s;outline:none}
+  .form-input:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,77,143,.1)}
+  .form-textarea{resize:vertical;min-height:120px}
+  .form-success{display:none;background:rgba(45,122,79,.1);border:1px solid var(--green);color:var(--green);padding:.8rem 1.2rem;border-radius:8px;font-size:13px;font-weight:600;text-align:center}
+
+  /* ── FOOTER + SOCIAL ── */
+  footer{background:var(--fg);color:rgba(255,255,255,.45);padding:2.5rem 3rem;position:relative;z-index:1}
+  .footer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-name{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;font-weight:700}
+  .footer-socials{display:flex;gap:.8rem;align-items:center}
+  .social-btn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;transition:all .2s;border:1.5px solid rgba(255,255,255,.12);color:#fff}
+  .social-btn:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .social-btn.ig:hover{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
+  .social-btn.tg:hover{background:#229ed9;border-color:transparent}
+  .social-btn.li:hover{background:#0077b5;border-color:transparent}
+  .social-btn.gh:hover{background:#444;border-color:transparent}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+
+  /* ── MODALS ── */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--card);border-radius:16px;padding:2.5rem;width:90%;max-width:460px;box-shadow:0 24px 80px rgba(0,0,0,.2);position:relative;border:1px solid var(--border)}
+  .modal h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1.5rem}
+  .modal-close{position:absolute;top:1.2rem;right:1.2rem;background:var(--bg2);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .modal-close:hover{background:var(--border)}
+  .modal-type-row{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+  .type-btn{padding:.4rem .9rem;border-radius:6px;border:1.5px solid var(--border);background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--muted)}
+  .type-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pw-wrap{text-align:center}
+  .pw-wrap .lock{font-size:2.5rem;margin-bottom:.8rem}
+  .pw-wrap h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:.4rem}
+  .pw-wrap p{color:var(--muted);font-size:13px;margin-bottom:1.5rem}
+  .pw-input{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:8px;padding:.8rem 1rem;color:var(--fg);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;outline:none;text-align:center;letter-spacing:.12em;transition:border-color .2s;margin-bottom:.8rem}
+  .pw-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,77,143,.1)}
+  .pw-error{color:#e53e3e;font-size:12px;margin-bottom:.8rem;display:none;font-weight:600}
+  .pw-attempts{font-size:11px;color:var(--muted);margin-top:.5rem}
+
+  /* ── SCROLL TOP ── */
+  .scroll-top{position:fixed;bottom:3.5rem;right:1.5rem;width:42px;height:42px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;z-index:300;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;border:none}
+  .scroll-top.show{opacity:1;transform:translateY(0)}
+  .scroll-top:hover{filter:brightness(1.15)}
+
+  /* ── FADE IN ── */
+  .fade-in{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+  .fade-in.visible{opacity:1;transform:none}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    section{padding:5rem 1.5rem}
+    hr.section-divider{margin:0 1.5rem}
+    #hero{grid-template-columns:1fr;padding:7rem 1.5rem 4rem}
+    .hero-right{display:none}
+    .about-grid,.tips-layout,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+    .interests-grid{grid-template-columns:1fr 1fr}
+    .footer-top{flex-direction:column;gap:1rem;text-align:center}
+    .footer-bottom{flex-direction:column;gap:.4rem;text-align:center}
+    .admin-bar{padding:.6rem 1rem;flex-wrap:wrap;gap:.4rem}
+  }
+  @media(max-width:560px){.interests-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Asilbek <span>Saidqulov</span></a>
+  <ul class="nav-links">
+    <li><a href="#about"        class="nav-a" data-key="nav_about">Men haqimda</a></li>
+    <li><a href="#achievements" class="nav-a" data-key="nav_ach">Yutuqlar</a></li>
+    <li><a href="#interests"    class="nav-a" data-key="nav_int">Qiziqishlar</a></li>
+    <li><a href="#tips"         class="nav-a" data-key="nav_tips">Maslahatlar</a></li>
+    <li><a href="#contact"      class="nav-a" data-key="nav_contact">Aloqa</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn"        onclick="setLang('en')">EN</button>
+      <button class="lang-btn"        onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Rejim o'zgartirish">🌙</button>
+    <button class="icon-btn" id="adminBtn" onclick="openLogin()" title="Admin kirish">🔐<div class="admin-dot" id="adminDot"></div></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-eyebrow" data-key="eyebrow">Milliy dastur ishtirokchisi</div>
+    <h1>
+      <span data-key="greeting">Salom, men —</span><br>
+      <span class="hero-name">Asilbek Saidqulov</span>
+    </h1>
+    <p class="hero-subtitle" data-edit contenteditable="false">
+      <strong data-key="age">16 yoshli</strong> <span data-key="desc">talabgor, matematik, dasturchi va til sevuvchi. "Prezident iqtidorli farzandlari" milliy dasturi ishtirokchisi. Xalqaro top universitetlarga to'liq grant asosida qabul qilinish maqsadida.</span>
+    </p>
+    <div class="hero-tags">
+      <span class="htag blue">📐 <span data-key="t_math">Matematika</span></span>
+      <span class="htag blue">💻 IT</span>
+      <span class="htag gold">🌐 <span data-key="t_lang">Tillar</span></span>
+      <span class="htag green">🤝 <span data-key="t_vol">Volontyorlik</span></span>
+      <span class="htag">📍 Toshkent, O'zbekiston</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#achievements" class="btn btn-primary" data-key="btn_ach">Yutuqlarimni ko'ring →</a>
+      <a href="#contact"      class="btn btn-outline"  data-key="btn_contact">Bog'lanish</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="id-card">
+      <div class="id-card-top">
+        <div class="flag">🇺🇿</div>
+        <div class="id-avatar" onclick="document.getElementById('avatarInput').click()" title="Rasm yuklash">
+          <span id="avatarEmoji">👨‍🎓</span>
+          <img id="avatarImg" alt="Avatar">
+          <div class="id-avatar-hint">📷 Rasm</div>
+        </div>
+        <input type="file" id="avatarInput" accept="image/*" onchange="uploadAvatar(this)">
+        <h3>Asilbek Saidqulov</h3>
+        <p data-key="card_sub">Shaxsiy Portfolio — 2026</p>
+      </div>
+      <div class="id-card-body">
+        <div class="id-row"><span class="id-label" data-key="c_age">Yoshi</span><span class="id-value">16 yosh</span></div>
+        <div class="id-row"><span class="id-label" data-key="c_prog">Milliy Dastur</span><span class="id-value">Prezident iqtidorli farzandlari</span></div>
+        <div class="id-row"><span class="id-label" data-key="c_school">Maktab</span><span class="id-value">258-UOʻTM, Yunusobod</span></div>
+        <div class="id-row"><span class="id-label" data-key="c_goal">Maqsad</span><span class="id-value" data-key="c_goal_v">Top universitetga to'liq grant — 2027</span></div>
+        <div class="id-badge" data-key="c_badge">✦ Iqtidorli o'quvchi ✦</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow" data-key="nav_about">Men haqimda</div>
+    <h2 class="section-title" data-key="about_title">Kim men?</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p data-edit contenteditable="false">Assalomu alaykum! Men <strong>Asilbek Saidqulov</strong> — Toshkent shahri Yunusobod tumanidagi <strong>258-umumiy o'rta ta'lim maktabi</strong> o'quvchisi va <strong>"Prezident iqtidorli farzandlari"</strong> milliy dasturi ishtirokchisiman.</p>
+      <p data-edit contenteditable="false">Men uchun bilim — bu faqat dars kitoblaridagi ma'lumotlar emas, balki real hayotda tatbiq etiladigan vosita. Muammolarni ijodiy yo'l bilan hal etishni yaxshi ko'raman va har doim yangi narsalar o'rganishga tayyor turaman.</p>
+      <p data-edit contenteditable="false">Volontyor faoliyat orqali jamiyatga hissa qo'shish, yoshlarga yordam berish va atrofimdagilar bilan bilim ulashish — mening muhim qadriyatlarimdan biri. Kelajakda <strong>Economics</strong> yoki <strong>Machine Learning</strong> yo'nalishida chuqur ta'lim olishni rejalashtiryapman.</p>
+      <div class="about-highlights">
+        <div class="highlight"><div class="highlight-icon hi-blue">🏫</div><span data-edit contenteditable="false">258-maktab va "Prezident iqtidorli farzandlari" milliy dasturi o'quvchisi</span></div>
+        <div class="highlight"><div class="highlight-icon hi-gold">🏅</div><span data-edit contenteditable="false">CS50 (Harvard), IELTS 6.0 (B2), Matematika olimpiadasi g'olibi</span></div>
+        <div class="highlight"><div class="highlight-icon hi-green">🤝</div><span data-edit contenteditable="false">Faol volontyor va jamiyat a'zosi</span></div>
+        <div class="highlight"><div class="highlight-icon hi-blue">💡</div><span data-edit contenteditable="false">Matematika, IT, Tillar va Iqtisodiyot sevuvchi</span></div>
+      </div>
+    </div>
+    <div class="about-sidebar fade-in">
+      <div class="info-card"><div class="info-card-label" data-key="c_age">Yoshi</div><div class="info-card-value">16 yosh <small>2026-yil</small></div></div>
+      <div class="info-card"><div class="info-card-label" data-key="lbl_school">O'quv muassasasi</div><div class="info-card-value" data-edit contenteditable="false">258-UOʻTM <small>"Prezident iqtidorli farzandlari" milliy dasturi</small></div></div>
+      <div class="info-card"><div class="info-card-label" data-key="lbl_fav">Sevimli fanlar</div><div class="info-card-value" data-edit contenteditable="false">Matematika, Informatika <small>+ Ingliz tili</small></div></div>
+      <div class="info-card"><div class="info-card-label" data-key="lbl_uni">Universitetda o'qimoqchi</div><div class="info-card-value" data-edit contenteditable="false">Economics / Machine Learning <small>To'liq grant asosida — 2027</small></div></div>
+      <div class="info-card"><div class="info-card-label" data-key="lbl_country">Mamlakat</div><div class="info-card-value">🇺🇿 Toshkent, O'zbekiston</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow" data-key="nav_ach">Yutuqlar</div>
+    <h2 class="section-title" data-key="ach_title">Sertifikat va Mukofotlar</h2>
+  </div>
+  <div class="ach-tabs fade-in">
+    <button class="ach-tab active" onclick="filterAch(event,'all')"  data-key="tab_all">Barchasi</button>
+    <button class="ach-tab"        onclick="filterAch(event,'cert')" data-key="tab_cert">📜 Sertifikatlar</button>
+    <button class="ach-tab"        onclick="filterAch(event,'award')" data-key="tab_award">🏆 Mukofotlar</button>
+    <button class="ach-tab"        onclick="filterAch(event,'volunteer')" data-key="tab_vol">🤝 Volontyorlik</button>
+  </div>
+  <div class="ach-grid" id="achGrid">
+
+    <div class="ach-card cert show fade-in" data-type="cert">
+      <div class="ach-del" onclick="delCard(this)">✕</div>
+      <div class="ach-type">📜 Sertifikat</div>
+      <div class="ach-icon">💻</div>
+      <div class="ach-title" data-edit contenteditable="false">CS50 — Introduction to Computer Science</div>
+      <div class="ach-org"  data-edit contenteditable="false">Harvard University / edX</div>
+      <div class="ach-date" data-edit contenteditable="false">2024</div>
+      <div class="ach-upload" onclick="triggerUpload(this)">📎 <label>Sertifikatni yuklang</label><input type="file" accept=".pdf,.jpg,.png" style="display:none" onchange="fileUploaded(this)"></div>
+      <div class="ach-uploaded">✅ Yuklandi</div>
+    </div>
+
+    <div class="ach-card cert show fade-in" data-type="cert">
+      <div class="ach-del" onclick="delCard(this)">✕</div>
+      <div class="ach-type">📜 Sertifikat</div>
+      <div class="ach-icon">🌐</div>
+      <div class="ach-title" data-edit contenteditable="false">IELTS 6.0 — B2 daraja</div>
+      <div class="ach-org"  data-edit contenteditable="false">British Council / IDP</div>
+      <div class="ach-date" data-edit contenteditable="false">2024</div>
+      <div class="ach-upload" onclick="triggerUpload(this)">📎 <label>Sertifikatni yuklang</label><input type="file" accept=".pdf,.jpg,.png" style="display:none" onchange="fileUploaded(this)"></div>
+      <div class="ach-uploaded">✅ Yuklandi</div>
+    </div>
+
+    <div class="ach-card award show fade-in" data-type="award">
+      <div class="ach-del" onclick="delCard(this)">✕</div>
+      <div class="ach-type">🏆 Maktab mukofoti</div>
+      <div class="ach-icon">🥇</div>
+      <div class="ach-title" data-edit contenteditable="false">A'lochi o'quvchi</div>
+      <div class="ach-org"  data-edit contenteditable="false">258-UOʻTM ma'muriyati</div>
+      <div class="ach-date" data-edit contenteditable="false">2023–2024</div>
+      <div class="ach-upload" onclick="triggerUpload(this)">📎 <label>Hujjatni yuklang</label><input type="file" accept=".pdf,.jpg,.png" style="display:none" onchange="fileUploaded(this)"></div>
+      <div class="ach-uploaded">✅ Yuklandi</div>
+    </div>
+
+    <div class="ach-card award show fade-in" data-type="award">
+      <div class="ach-del" onclick="delCard(this)">✕</div>
+      <div class="ach-type">🏆 Olimpiada</div>
+      <div class="ach-icon">📐</div>
+      <div class="ach-title" data-edit contenteditable="false">Matematika olimpiadasi</div>
+      <div class="ach-org"  data-edit contenteditable="false">Viloyat bosqichi</div>
+      <div class="ach-date" data-edit contenteditable="false">2024</div>
+      <div class="ach-upload" onclick="triggerUpload(this)">📎 <label>Hujjatni yuklang</label><input type="file" accept=".pdf,.jpg,.png" style="display:none" onchange="fileUploaded(this)"></div>
+      <div class="ach-uploaded">✅ Yuklandi</div>
+    </div>
+
+    <div class="ach-card volunteer show fade-in" data-type="volunteer">
+      <div class="ach-del" onclick="delCard(this)">✕</div>
+      <div class="ach-type">🤝 Volontyorlik</div>
+      <div class="ach-icon">❤️</div>
+      <div class="ach-title" data-edit contenteditable="false">Yoshlar volontyorlik sertifikati</div>
+      <div class="ach-org"  data-edit contenteditable="false">Mahalliy volontyor tashkiloti</div>
+      <div class="ach-date" data-edit contenteditable="false">2024</div>
+      <div class="ach-upload" onclick="triggerUpload(this)">📎 <label>Sertifikatni yuklang</label><input type="file" accept=".pdf,.jpg,.png" style="display:none" onchange="fileUploaded(this)"></div>
+      <div class="ach-uploaded">✅ Yuklandi</div>
+    </div>
+
+    <div class="ach-add" id="achAddBtn" onclick="openAchModal()">
+      <div class="ach-add-icon">➕</div>
+      <strong data-key="add_ach">Yangi yutuq qo'shish</strong>
+      <span style="font-size:12px" data-key="add_ach_sub">Sertifikat, mukofot yoki faoliyat</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow" data-key="nav_int">Qiziqishlar</div>
+    <h2 class="section-title" data-key="int_title">Nimani sevaman?</h2>
+  </div>
+  <div class="interests-grid">
+    <div class="interest-card fade-in"><div class="interest-icon">📐</div><div class="interest-title" data-edit contenteditable="false">Matematika</div><p class="interest-desc" data-edit contenteditable="false">Muammolarni mantiqiy yo'l bilan hal etishni yaxshi ko'raman. Algebra, geometriya va kombinatorika — mening kuchli tomonlarim.</p></div>
+    <div class="interest-card fade-in"><div class="interest-icon">💻</div><div class="interest-title" data-edit contenteditable="false">Dasturlash & CS</div><p class="interest-desc" data-edit contenteditable="false">CS50 kursi orqali asoslarni o'rgandim. Kelajakda sun'iy intellekt va Machine Learning sohasida chuqur bilim olishni orzulayman.</p></div>
+    <div class="interest-card fade-in"><div class="interest-icon">🌐</div><div class="interest-title" data-edit contenteditable="false">Tillar</div><p class="interest-desc" data-edit contenteditable="false">O'zbek, Rus va Ingliz (IELTS 6.0 — B2) tillarini bilaman. Yangi til o'rganish — bu yangi dunyoga kirish degan so'z.</p></div>
+    <div class="interest-card fade-in"><div class="interest-icon">📊</div><div class="interest-title" data-edit contenteditable="false">Iqtisodiyot</div><p class="interest-desc" data-edit contenteditable="false">Makroiqtisodiyot, moliyaviy modellar va bozor mexanizmlarini o'rganish meni juda qiziqtiradi. Economics — kelajak rejam.</p></div>
+    <div class="interest-card fade-in"><div class="interest-icon">🤝</div><div class="interest-title" data-edit contenteditable="false">Volontyorlik</div><p class="interest-desc" data-edit contenteditable="false">Jamiyatga foydali bo'lish, yoshlarga yordam berish va birgalikda o'sish — mening eng katta motivatsiyam.</p></div>
+    <div class="interest-card fade-in"><div class="interest-icon">📚</div><div class="interest-title" data-edit contenteditable="false">O'qish & Tadqiqot</div><p class="interest-desc" data-edit contenteditable="false">Ilmiy-ommabop kitoblar, texnologiya va iqtisodiyot sohasidagi maqolalarni o'qishni yaxshi ko'raman.</p></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow" data-key="nav_tips">Maslahatlar</div>
+    <h2 class="section-title" data-key="tips_title">Men kabi o'quvchilarga</h2>
+  </div>
+  <div class="tips-layout">
+    <div class="tips-sidebar fade-in">
+      <div class="tip-quote">💬</div>
+      <h3 data-key="tips_from">Asilbekdan maslahat</h3>
+      <p data-edit contenteditable="false">Bu maslahatlar mening o'z tajribamdan — "Prezident iqtidorli farzandlari" dasturi va maktab hayotidan. Sizga ham yordam bersa, xursand bo'laman!</p>
+      <p style="font-size:12px;opacity:.7;">— Asilbek Saidqulov, 16 yosh</p>
+    </div>
+    <div class="tips-list">
+      <div class="tip-item fade-in" data-num="1"><div class="tip-title" data-edit contenteditable="false">Hujjatlarni erta yig'ing</div><p class="tip-text" data-edit contenteditable="false">Sertifikat, diploma, tavsifnoma — bularni oxirgi kunda izlamang. Har bir yutuqdan so'ng darhol raqamli nusxa saqlang. Portfolio — bu sizning "digital pasport"ingiz.</p></div>
+      <div class="tip-item fade-in" data-num="2"><div class="tip-title" data-edit contenteditable="false">Faqat maktab bahosi emas — faollik muhim</div><p class="tip-text" data-edit contenteditable="false">Universitetlar faqat baholarni emas, siz kim ekanligingizni ko'radi. Volontyor bo'ling, olimpiadalarda ishtirok eting, kurslar o'qing — har bir narsa portfolio uchun qimmatli.</p></div>
+      <div class="tip-item fade-in" data-num="3"><div class="tip-title" data-edit contenteditable="false">Ingliz tilini e'tiborsiz qoldirmang</div><p class="tip-text" data-edit contenteditable="false">Ko'plab universitetlar, ayniqsa xalqaro muassasalar, IELTS yoki TOEFL talab qiladi. Imkon qadar erta boshlang — har kuni 20 daqiqa ham katta natija beradi.</p></div>
+      <div class="tip-item fade-in" data-num="4"><div class="tip-title" data-edit contenteditable="false">O'zingizni taqdim eting — uyalmang</div><p class="tip-text" data-edit contenteditable="false">Portfolio, essay, intervyu — bular sizning ovozingiz. O'z yutuqlaringizdan uyalmang. Kamtarlik yaxshi, lekin o'z kuchingizni bilish — bu zarur.</p></div>
+      <div class="tip-item fade-in" data-num="5"><div class="tip-title" data-edit contenteditable="false">Maqsad aniq bo'lsin</div><p class="tip-text" data-edit contenteditable="false">Qaysi universitetga, qaysi yo'nalishga, nima uchun? Bu savolga javob topish — sizning barcha harakatlaringizni yo'naltiradi. Maqsadsiz harakat energiyani isrof qiladi.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow" data-key="nav_contact">Aloqa</div>
+    <h2 class="section-title" data-key="contact_title">Bog'lanish</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="fade-in">
+      <p class="contact-desc" data-edit contenteditable="false">Universitetlar vakillari, o'qituvchilar yoki menga qiziquvchi kimlar bo'lsa — bemalol murojaat qiling. Hamkorlik va maslahatga doimo ochiqman!</p>
+      <div class="contact-info">
+        <a href="mailto:mrsaidqulov@gmail.com" class="c-item">
+          <div class="c-icon-wrap em">✉️</div>
+          <div class="c-text"><span class="c-label">Email</span><span class="c-sublabel">mrsaidqulov@gmail.com</span></div>
+        </a>
+        <a href="https://instagram.com/Saidqu1ov" target="_blank" rel="noopener" class="c-item">
+          <div class="c-icon-wrap ig">📸</div>
+          <div class="c-text"><span class="c-label">Instagram</span><span class="c-sublabel">@Saidqu1ov</span></div>
+        </a>
+        <a href="https://t.me/Saidqulov_As" target="_blank" rel="noopener" class="c-item">
+          <div class="c-icon-wrap tg">✈️</div>
+          <div class="c-text"><span class="c-label">Telegram</span><span class="c-sublabel">@Saidqulov_As</span></div>
+        </a>
+        <a href="https://linkedin.com/in/asilbek-saidqulov-7b19a3360" target="_blank" rel="noopener" class="c-item">
+          <div class="c-icon-wrap li">💼</div>
+          <div class="c-text"><span class="c-label">LinkedIn</span><span class="c-sublabel">asilbek-saidqulov</span></div>
+        </a>
+        <div class="c-item" style="cursor:default;opacity:.6">
+          <div class="c-icon-wrap gh" style="background:#444">🐙</div>
+          <div class="c-text"><span class="c-label">GitHub</span><span class="c-sublabel" data-key="coming_soon">Tez orada...</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-in">
+      <div class="form-group"><label class="form-label" data-key="f_name">Ismingiz</label><input type="text" class="form-input" id="cName" placeholder="Ism Familiya"></div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="cEmail" placeholder="email@example.com"></div>
+      <div class="form-group"><label class="form-label" data-key="f_msg">Xabar</label><textarea class="form-textarea" id="cMsg" placeholder="Xabaringizni yozing..."></textarea></div>
+      <button class="btn btn-primary" style="width:fit-content" onclick="submitForm()" data-key="f_send">Yuborish →</button>
+      <div class="form-success" id="formSuccess" data-key="f_ok">✅ Xabaringiz yuborildi! Tez orada javob beraman.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <span class="footer-name">Asilbek Saidqulov</span>
+    <div class="footer-socials">
+      <a href="https://instagram.com/Saidqu1ov" target="_blank" rel="noopener" class="social-btn ig" title="Instagram">📸</a>
+      <a href="https://t.me/Saidqulov_As"        target="_blank" rel="noopener" class="social-btn tg" title="Telegram">✈️</a>
+      <a href="https://linkedin.com/in/asilbek-saidqulov-7b19a3360" target="_blank" rel="noopener" class="social-btn li" title="LinkedIn">💼</a>
+      <span class="social-btn gh" title="GitHub — tez orada" style="opacity:.4;cursor:default">🐙</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 — <span data-key="footer_rights">Barcha huquqlar himoyalangan</span></span>
+    <span>Toshkent, O'zbekiston 🇺🇿</span>
+  </div>
+</footer>
+
+<!-- ADMIN BAR -->
+<div class="admin-bar" id="adminBar">
+  <div class="admin-bar-left">
+    <span class="ab-badge">🔐 Admin</span>
+    <span style="opacity:.6;font-weight:400" data-key="admin_hint">Matnni bosib tahrirlang</span>
+  </div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <button class="ab-btn" onclick="saveEdits()" data-key="admin_save">💾 Saqlash</button>
+    <button class="ab-btn danger" onclick="logoutAdmin()" data-key="admin_exit">🚪 Chiqish</button>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal" style="max-width:360px">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <div class="pw-wrap">
+      <div class="lock">🔐</div>
+      <h3 data-key="login_title">Admin kirish</h3>
+      <p data-key="login_desc">Faqat sayt egasi uchun</p>
+      <input type="password" class="pw-input" id="pwInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPw()">
+      <div class="pw-error" id="pwError" data-key="pw_wrong">❌ Noto'g'ri parol</div>
+      <button class="btn btn-primary" style="width:100%" onclick="checkPw()" data-key="login_btn">Kirish</button>
+      <div class="pw-attempts" id="pwAttempts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ACHIEVEMENT MODAL -->
+<div class="modal-overlay" id="achOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAchModal()">✕</button>
+    <h3 data-key="add_ach">Yangi yutuq qo'shish</h3>
+    <div class="form-group" style="margin-bottom:1rem">
+      <label class="form-label" data-key="ach_type">Turi</label>
+      <div class="modal-type-row">
+        <button class="type-btn sel" data-t="cert"      onclick="selType(this)">📜 Sertifikat</button>
+        <button class="type-btn"     data-t="award"     onclick="selType(this)">🏆 Mukofot</button>
+        <button class="type-btn"     data-t="volunteer" onclick="selType(this)">🤝 Volontyorlik</button>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:1rem"><label class="form-label" data-key="ach_name">Sarlavha</label><input type="text" class="form-input" id="newTitle" placeholder="Masalan: Python sertifikati"></div>
+    <div class="form-group" style="margin-bottom:1rem"><label class="form-label" data-key="ach_org">Tashkilot</label><input type="text" class="form-input" id="newOrg" placeholder="Masalan: Coursera"></div>
+    <div class="form-group" style="margin-bottom:1.5rem"><label class="form-label" data-key="ach_year">Yil</label><input type="text" class="form-input" id="newDate" placeholder="2024"></div>
+    <button class="btn btn-primary" onclick="addAchievement()" style="width:100%" data-key="add_ach">Qo'shish →</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// TRANSLATIONS
+// ══════════════════════════════════════════
+const i18n = {
+  uz:{
+    nav_about:"Men haqimda",nav_ach:"Yutuqlar",nav_int:"Qiziqishlar",nav_tips:"Maslahatlar",nav_contact:"Aloqa",
+    eyebrow:"Milliy dastur ishtirokchisi",greeting:"Salom, men —",age:"16 yoshli",
+    desc:"talabgor, matematik, dasturchi va til sevuvchi. \"Prezident iqtidorli farzandlari\" milliy dasturi ishtirokchisi.",
+    t_math:"Matematika",t_lang:"Tillar",t_vol:"Volontyorlik",
+    btn_ach:"Yutuqlarimni ko'ring →",btn_contact:"Bog'lanish",
+    card_sub:"Shaxsiy Portfolio — 2026",c_age:"Yoshi",c_prog:"Milliy Dastur",c_school:"Maktab",
+    c_goal:"Maqsad",c_goal_v:"Top universitetga to'liq grant — 2027",c_badge:"✦ Iqtidorli o'quvchi ✦",
+    about_title:"Kim men?",lbl_school:"O'quv muassasasi",lbl_fav:"Sevimli fanlar",lbl_uni:"Universitetda o'qimoqchi",lbl_country:"Mamlakat",
+    ach_title:"Sertifikat va Mukofotlar",tab_all:"Barchasi",tab_cert:"📜 Sertifikatlar",tab_award:"🏆 Mukofotlar",tab_vol:"🤝 Volontyorlik",
+    add_ach:"Yangi yutuq qo'shish",add_ach_sub:"Sertifikat, mukofot yoki faoliyat",
+    int_title:"Nimani sevaman?",tips_title:"Men kabi o'quvchilarga",tips_from:"Asilbekdan maslahat",
+    contact_title:"Bog'lanish",coming_soon:"Tez orada...",
+    f_name:"Ismingiz",f_msg:"Xabar",f_send:"Yuborish →",f_ok:"✅ Xabaringiz yuborildi! Tez orada javob beraman.",
+    footer_rights:"Barcha huquqlar himoyalangan",
+    login_title:"Admin kirish",login_desc:"Faqat sayt egasi uchun",login_btn:"Kirish",pw_wrong:"❌ Noto'g'ri parol",
+    admin_hint:"Matnni bosib tahrirlang",admin_save:"💾 Saqlash",admin_exit:"🚪 Chiqish",
+    ach_type:"Turi",ach_name:"Sarlavha",ach_org:"Tashkilot",ach_year:"Yil"
+  },
+  en:{
+    nav_about:"About",nav_ach:"Achievements",nav_int:"Interests",nav_tips:"Tips",nav_contact:"Contact",
+    eyebrow:"National program participant",greeting:"Hello, I'm —",age:"16-year-old",
+    desc:"applicant, mathematician, developer and language enthusiast. Participant of the \"President's Talented Children\" national program.",
+    t_math:"Mathematics",t_lang:"Languages",t_vol:"Volunteering",
+    btn_ach:"View My Achievements →",btn_contact:"Get in Touch",
+    card_sub:"Personal Portfolio — 2026",c_age:"Age",c_prog:"National Program",c_school:"School",
+    c_goal:"Goal",c_goal_v:"Full scholarship at top university — 2027",c_badge:"✦ Talented Student ✦",
+    about_title:"Who am I?",lbl_school:"Institution",lbl_fav:"Favourite subjects",lbl_uni:"Desired major",lbl_country:"Country",
+    ach_title:"Certificates & Awards",tab_all:"All",tab_cert:"📜 Certificates",tab_award:"🏆 Awards",tab_vol:"🤝 Volunteering",
+    add_ach:"Add New Achievement",add_ach_sub:"Certificate, award or activity",
+    int_title:"What do I love?",tips_title:"Tips for students like me",tips_from:"Tips from Asilbek",
+    contact_title:"Contact",coming_soon:"Coming soon...",
+    f_name:"Your Name",f_msg:"Message",f_send:"Send →",f_ok:"✅ Message sent! I'll reply soon.",
+    footer_rights:"All rights reserved",
+    login_title:"Admin Login",login_desc:"Only for the site owner",login_btn:"Login",pw_wrong:"❌ Wrong password",
+    admin_hint:"Click on any text to edit",admin_save:"💾 Save",admin_exit:"🚪 Logout",
+    ach_type:"Type",ach_name:"Title",ach_org:"Organisation",ach_year:"Year"
+  },
+  ru:{
+    nav_about:"О себе",nav_ach:"Достижения",nav_int:"Интересы",nav_tips:"Советы",nav_contact:"Контакт",
+    eyebrow:"Участник национальной программы",greeting:"Привет, я —",age:"16-летний",
+    desc:"абитуриент, математик, программист и любитель языков. Участник национальной программы «Президентские одарённые дети».",
+    t_math:"Математика",t_lang:"Языки",t_vol:"Волонтёрство",
+    btn_ach:"Посмотреть достижения →",btn_contact:"Связаться",
+    card_sub:"Личное портфолио — 2026",c_age:"Возраст",c_prog:"Нац. программа",c_school:"Школа",
+    c_goal:"Цель",c_goal_v:"Полный грант в топ-университет — 2027",c_badge:"✦ Одарённый ученик ✦",
+    about_title:"Кто я?",lbl_school:"Учебное заведение",lbl_fav:"Любимые предметы",lbl_uni:"Желаемая специальность",lbl_country:"Страна",
+    ach_title:"Сертификаты и Награды",tab_all:"Все",tab_cert:"📜 Сертификаты",tab_award:"🏆 Награды",tab_vol:"🤝 Волонтёрство",
+    add_ach:"Добавить достижение",add_ach_sub:"Сертификат, награда или активность",
+    int_title:"Что я люблю?",tips_title:"Советы таким же ученикам",tips_from:"Советы от Асилбека",
+    contact_title:"Связаться",coming_soon:"Скоро...",
+    f_name:"Ваше имя",f_msg:"Сообщение",f_send:"Отправить →",f_ok:"✅ Сообщение отправлено! Отвечу скоро.",
+    footer_rights:"Все права защищены",
+    login_title:"Вход в админ",login_desc:"Только для владельца сайта",login_btn:"Войти",pw_wrong:"❌ Неверный пароль",
+    admin_hint:"Нажмите на текст чтобы редактировать",admin_save:"💾 Сохранить",admin_exit:"🚪 Выход",
+    ach_type:"Тип",ach_name:"Название",ach_org:"Организация",ach_year:"Год"
+  }
+};
+
+let currentLang = localStorage.getItem('lang') || 'uz';
+function setLang(l) {
+  currentLang = l;
+  localStorage.setItem('lang', l);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === l));
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.getAttribute('data-key');
+    if (i18n[l][k] !== undefined) el.innerHTML = i18n[l][k];
+  });
+}
+setLang(currentLang);
+
+// ══════════════════════════════════════════
+// DARK MODE
+// ══════════════════════════════════════════
+const themeBtn = document.getElementById('themeBtn');
+if (localStorage.getItem('theme') === 'dark') { document.documentElement.setAttribute('data-theme','dark'); themeBtn.textContent='☀️'; }
+themeBtn.addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+  themeBtn.textContent = dark ? '🌙' : '☀️';
+  localStorage.setItem('theme', dark ? 'light' : 'dark');
+});
+
+// ══════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════
+const ADMIN_PW = '7121202As';
+let isAdmin = false;
+let attempts = 0;
+
+function openLogin() {
+  if (isAdmin) { logoutAdmin(); return; }
+  document.getElementById('loginOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('pwInput').focus(), 200);
+}
+function closeLogin() {
+  document.getElementById('loginOverlay').classList.remove('open');
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwError').style.display = 'none';
+}
+function checkPw() {
+  const val = document.getElementById('pwInput').value;
+  if (val === ADMIN_PW) {
+    isAdmin = true;
+    closeLogin();
+    document.body.classList.add('admin-mode');
+    document.getElementById('adminBar').classList.add('show');
+    document.getElementById('adminDot').style.display = 'block';
+    document.getElementById('adminBtn').classList.add('admin-active');
+    document.getElementById('adminBtn').textContent = '🔓';
+    document.getElementById('adminBtn').appendChild(document.getElementById('adminDot'));
+    // Enable editing
+    document.querySelectorAll('[data-edit]').forEach(el => el.setAttribute('contenteditable','true'));
+    attempts = 0;
+  } else {
+    attempts++;
+    document.getElementById('pwError').style.display = 'block';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+    if (attempts >= 3) {
+      document.getElementById('pwAttempts').textContent = `⚠️ ${attempts} marta noto'g'ri kirildi`;
+    }
+  }
+}
+function logoutAdmin() {
+  isAdmin = false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('adminBar').classList.remove('show');
+  document.getElementById('adminDot').style.display = 'none';
+  document.getElementById('adminBtn').classList.remove('admin-active');
+  document.getElementById('adminBtn').innerHTML = '🔐<div class="admin-dot" id="adminDot"></div>';
+  document.querySelectorAll('[data-edit]').forEach(el => el.setAttribute('contenteditable','false'));
+}
+function saveEdits() {
+  // Visual confirmation
+  const btn = document.querySelector('[data-key="admin_save"]');
+  const orig = btn.textContent;
+  btn.textContent = '✅ Saqlandi!';
+  btn.style.background = 'rgba(45,122,79,.3)';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 2000);
+}
+
+// ══════════════════════════════════════════
+// ACHIEVEMENTS
+// ══════════════════════════════════════════
+function filterAch(e, type) {
+  document.querySelectorAll('.ach-tab').forEach(t => t.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.ach-card').forEach(c => {
+    c.classList.toggle('show', type === 'all' || c.dataset.type === type);
+  });
+  document.getElementById('achAddBtn').classList.add('show');
+  if (type !== 'all') document.getElementById('achAddBtn').classList.remove('show');
+  if (isAdmin) document.getElementById('achAddBtn').classList.add('show');
+}
+
+function triggerUpload(el) { el.querySelector('input[type=file]').click(); }
+function fileUploaded(input) {
+  const card = input.closest('.ach-card');
+  card.querySelector('.ach-upload').style.display = 'none';
+  const up = card.querySelector('.ach-uploaded');
+  up.style.display = 'flex';
+  up.textContent = '✅ ' + input.files[0].name;
+}
+function delCard(btn) {
+  if (confirm('Bu yutuqni o\'chirasizmi?')) btn.closest('.ach-card').remove();
+}
+
+let selType_ = 'cert';
+function openAchModal() { document.getElementById('achOverlay').classList.add('open'); }
+function closeAchModal() { document.getElementById('achOverlay').classList.remove('open'); }
+function selType(btn) {
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel'); selType_ = btn.dataset.t;
+}
+document.getElementById('achOverlay').addEventListener('click', function(e) { if(e.target===this) closeAchModal(); });
+document.getElementById('loginOverlay').addEventListener('click', function(e) { if(e.target===this) closeLogin(); });
+
+const achIcons  = {cert:'📜',award:'🏆',volunteer:'❤️'};
+const achLabels = {cert:'📜 Sertifikat',award:'🏆 Maktab mukofoti',volunteer:'🤝 Volontyorlik'};
+
+function addAchievement() {
+  const title = document.getElementById('newTitle').value.trim();
+  const org   = document.getElementById('newOrg').value.trim();
+  const date  = document.getElementById('newDate').value.trim();
+  if (!title) { document.getElementById('newTitle').focus(); return; }
+  const grid = document.getElementById('achGrid');
+  const addBtn = document.getElementById('achAddBtn');
+  const card = document.createElement('div');
+  card.className = `ach-card ${selType_} show fade-in`;
+  card.dataset.type = selType_;
+  card.innerHTML = `
+    <div class="ach-del" onclick="delCard(this)">✕</div>
+    <div class="ach-type">${achLabels[selType_]}</div>
+    <div class="ach-icon">${achIcons[selType_]}</div>
+    <div class="ach-title" data-edit contenteditable="true">${title}</div>
+    <div class="ach-org"  data-edit contenteditable="true">${org||'—'}</div>
+    <div class="ach-date" data-edit contenteditable="true">${date||'—'}</div>
+    <div class="ach-upload" onclick="triggerUpload(this)">📎 <label>Hujjatni yuklang</label><input type="file" accept=".pdf,.jpg,.png" style="display:none" onchange="fileUploaded(this)"></div>
+    <div class="ach-uploaded">✅ Yuklandi</div>`;
+  grid.insertBefore(card, addBtn);
+  setTimeout(() => { card.classList.add('visible'); observer.observe(card); }, 50);
+  document.getElementById('newTitle').value='';
+  document.getElementById('newOrg').value='';
+  document.getElementById('newDate').value='';
+  closeAchModal();
+}
+
+// ══════════════════════════════════════════
+// AVATAR
+// ══════════════════════════════════════════
+function uploadAvatar(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('avatarImg');
+    img.src = e.target.result; img.style.display = 'block';
+    document.getElementById('avatarEmoji').style.display = 'none';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// ══════════════════════════════════════════
+// CONTACT FORM
+// ══════════════════════════════════════════
+function submitForm() {
+  const n=document.getElementById('cName').value.trim();
+  const e=document.getElementById('cEmail').value.trim();
+  const m=document.getElementById('cMsg').value.trim();
+  if (!n||!e||!m) { alert(currentLang==='en'?"Please fill all fields.":currentLang==='ru'?"Заполните все поля.":"Barcha maydonlarni to'ldiring."); return; }
+  const s = document.getElementById('formSuccess');
+  s.style.display='block';
+  document.getElementById('cName').value='';
+  document.getElementById('cEmail').value='';
+  document.getElementById('cMsg').value='';
+  setTimeout(() => s.style.display='none', 4000);
+}
+
+// ══════════════════════════════════════════
+// SCROLL & ACTIVE NAV
+// ══════════════════════════════════════════
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur='';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+  document.querySelectorAll('.nav-a').forEach(a => a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+  document.getElementById('scrollTopBtn').classList.toggle('show', window.scrollY > 400);
+});
+
+// ══════════════════════════════════════════
+// FADE IN OBSERVER
+// ══════════════════════════════════════════
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:.12});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
